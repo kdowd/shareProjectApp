@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAN Presence</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div id="app">
+        <!-- Join Screen -->
+        <section id="join-screen" class="screen active">
+            <div class="card glass">
+                <h1>Welcome</h1>
+                <p>Join the LAN presence dashboard to see who's online.</p>
+                <form id="join-form">
+                    <input type="text" id="nickname" placeholder="Enter your nickname" required maxlength="20" autocomplete="off">
+                    <button type="submit" class="btn-primary">Join Now</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Dashboard Screen -->
+        <section id="dashboard-screen" class="screen">
+            <header>
+                <div class="logo">
+                    <div class="pulse"></div>
+                    <span>LAN Presence</span>
+                </div>
+                <div class="user-count" id="user-count-badge">0 online</div>
+            </header>
+
+            <main>
+                <div id="users-grid" class="users-grid">
+                    <!-- User cards will be injected here -->
+                </div>
+            </main>
+
+            <footer>
+                <div id="status-bar">
+                    <span id="my-nickname">Joined as: ...</span>
+                </div>
+            </footer>
+        </section>
+    </div>
+
+    <!-- Socket.io Client -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
