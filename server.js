@@ -40,18 +40,18 @@ io.on('connection', (socket) => {
             nickname: nickname,
             joinedAt: new Date().toISOString()
         });
-        
+
         // Broadcast the updated users list to everyone
         io.emit('users-update', Array.from(users.values()));
         console.log(`User joined: ${nickname} (${socket.id})`);
     });
 
-    // Handle disconnect
+    // Handle disconnects
     socket.on('disconnect', () => {
         if (users.has(socket.id)) {
             const nickname = users.get(socket.id).nickname;
             users.delete(socket.id);
-            
+
             // Broadcast the updated users list
             io.emit('users-update', Array.from(users.values()));
             console.log(`User disconnected: ${nickname} (${socket.id})`);
